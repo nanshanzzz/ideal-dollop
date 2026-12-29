@@ -108,7 +108,8 @@ public final class BladeIconsCommand {
                         }
                     }
                     BladeIconRenderer.forgetAll();
-                    c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal("BladeIcons: 已清 " + n + " 个缓存文件"), true);
+                    final int deleted = n;
+                    c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal("BladeIcons: 已清 " + deleted + " 个缓存文件"), true);
                     return 1;
                 }))
         );

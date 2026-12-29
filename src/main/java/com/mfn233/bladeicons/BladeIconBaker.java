@@ -1,6 +1,7 @@
 package com.mfn233.bladeicons;
 
 import com.mojang.blaze3d.pipeline.RenderTarget;
+import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.VertexSorting;
@@ -124,8 +125,8 @@ public final class BladeIconBaker {
         Minecraft mc = Minecraft.getInstance();
         int size = BladeIconConfig.size.get();
 
-        // 1.20.1: com.mojang.blaze3d.pipeline.RenderTarget (见顶部 import)
-        RenderTarget rt = new RenderTarget(size, size, true, Minecraft.ON_OSX);
+        // 1.20.1: RenderTarget is abstract; TextureTarget provides a usable off-screen texture target.
+        RenderTarget rt = new TextureTarget(size, size, true, Minecraft.ON_OSX);
         rt.bindWrite(true);
 
         // 清屏为全透明
