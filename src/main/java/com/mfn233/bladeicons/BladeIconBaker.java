@@ -6,8 +6,8 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.VertexSorting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.ItemRenderer;
 import net.minecraft.client.renderer.RenderBuffers;
+import net.minecraft.client.renderer.texture.TextureTarget;
 import net.minecraft.world.item.ItemStack;
 import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
@@ -124,7 +124,8 @@ public final class BladeIconBaker {
         Minecraft mc = Minecraft.getInstance();
         int size = BladeIconConfig.size.get();
 
-        RenderTarget rt = new RenderTarget(size, size, true);
+        // RenderTarget 是抽象类，1.20.1 实例化离屏缓冲要用 TextureTarget
+        RenderTarget rt = new TextureTarget(size, size, true, Minecraft.ON_OSX);
         rt.bindWrite(true);
 
         // 清屏为全透明
@@ -146,14 +147,14 @@ public final class BladeIconBaker {
 
         baking = true;
         try {
-            ItemRenderer ir = mc.getItemRenderer();
+            // 1.20.1：GUI 物品绘制入口是 GuiGraphics.renderItem，不是 ItemRenderer.renderGuiItem
             // 预热两遍：第一遍触发模型/贴图加载，第二遍才拍到完整画面
-            ir.renderGuiItem(g, stack, MARGIN, MARGIN);
+            g.renderItem(stack, MARGIN, MARGIN);
             buffers.bufferSource().endBatch();
             rt.bindWrite(true);
             RenderSystem.clearColor(0.0F, 0.0F, 0.0F, 0.0F);
             RenderSystem.clear(GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT, Minecraft.ON_OSX);
-            ir.renderGuiItem(g, stack, MARGIN, MARGIN);
+            g.renderItem(stack, MARGIN, MARGIN);
             buffers.bufferSource().endBatch();
         } catch (Throwable t) {
             baking = false;

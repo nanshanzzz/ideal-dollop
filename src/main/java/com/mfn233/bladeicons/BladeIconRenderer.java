@@ -3,6 +3,7 @@ package com.mfn233.bladeicons;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -103,11 +104,16 @@ public final class BladeIconRenderer {
             return null;
         }
         try {
-            BufferedImage image = ImageIO.read(file);
-            if (image == null) {
+            // 1.20.1：DynamicTexture 构造只认 NativeImage，不再接受 BufferedImage。
+            // PNG 直接从文件流读成 NativeImage。
+            NativeImage nativeImage;
+            try (java.io.InputStream in = java.nio.file.Files.newInputStream(file.toPath())) {
+                nativeImage = NativeImage.read(in);
+            }
+            if (nativeImage == null) {
                 return null;
             }
-            DynamicTexture tex = new DynamicTexture(image);
+            DynamicTexture tex = new DynamicTexture(nativeImage);
             ResourceLocation rl = new ResourceLocation(Tags.MOD_ID, "icons/" + key);
             Minecraft.getInstance().getTextureManager().register(rl, tex);
             return rl;
