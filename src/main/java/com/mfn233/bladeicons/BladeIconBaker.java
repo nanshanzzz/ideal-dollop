@@ -6,7 +6,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.VertexSorting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.ItemRenderer;
+import net.minecraft.client.renderer.ItemRenderDispatcher;
 import net.minecraft.client.renderer.RenderBuffers;
 import net.minecraft.world.item.ItemStack;
 import org.joml.Matrix4f;
@@ -146,7 +146,7 @@ public final class BladeIconBaker {
 
         baking = true;
         try {
-            ItemRenderer ir = mc.getItemRenderer();
+            ItemRenderDispatcher ir = mc.getItemRenderDispatcher();
             // 预热两遍：第一遍触发模型/贴图加载，第二遍才拍到完整画面
             ir.renderGuiItem(g, stack, MARGIN, MARGIN);
             buffers.bufferSource().endBatch();
