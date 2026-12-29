@@ -20,18 +20,13 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: 安装 Gradle
+      - name: 生成 gradlew（锁定 Gradle 8.7）
         uses: gradle/actions/setup-gradle@v4
-
-      - name: 生成 gradlew（若缺失）
-        run: |
-          if [ ! -f gradlew ]; then
-            gradle wrapper
-          fi
-          chmod +x gradlew
+        with:
+          gradle-version: '8.7'
 
       - name: 编译
-        run: ./gradlew build --stacktrace --info
+        run: gradle build --stacktrace --info
 
       - name: 上传 jar
         uses: actions/upload-artifact@v4
