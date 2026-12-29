@@ -1,0 +1,40 @@
+# ============================================================
+#  BladeIcons 1.20.1 自动编译配置
+#  用法：把这个文件放到源码仓库的  .github/workflows/build.yml
+#  推送后 GitHub 会自动编译，编译完在 Actions 页面下载 jar
+# ============================================================
+name: Build BladeIcons
+
+# 触发条件：推送代码、手动点击、发 Release 时都会编译
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+  release:
+    types: [ created ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出源码
+        uses: actions/checkout@v4
+
+      - name: 安装 JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: 准备 Gradle
+        uses: gradle/gradle-build-action@v3
+
+      - name: 编译
+        run: chmod +x gradlew && ./gradlew build --stacktrace --info
+
+      - name: 上传 jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: BladeIcons-jar
+          path: build/libs/*.jar
+          if-no-files-found: error
