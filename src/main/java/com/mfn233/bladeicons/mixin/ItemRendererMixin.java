@@ -2,7 +2,7 @@ package com.mfn233.bladeicons.mixin;
 
 import com.mfn233.bladeicons.BladeIconRenderer;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.ItemRenderDispatcher;
+import net.minecraft.client.renderer.ItemRenderer;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -13,15 +13,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * 拦截原版物品 GUI 渲染。选 renderGuiItem(GuiGraphics, ItemStack, int, int) 作锚点：
  * 它是原版类的方法，不依赖重锋/拔刀剑内部实现，因此不会因为重锋改代码就注入失败。
  *
- * 1.20.1 移植要点：GUI 物品渲染类已从 ItemRenderer 拆出为 ItemRenderDispatcher
- * （net.minecraft.client.renderer.ItemRenderDispatcher），旧 ItemRenderer 现在只负责
- * 世界里/手上物品的 3D 实体渲染，没有 renderGuiItem(GuiGraphics,...)，
- * 所以 @Mixin(ItemRenderer.class) 会报 “Mixin has no targets”。
+ * 1.20.1（Forge 47.x）要点：GUI 物品渲染类就是 ItemRenderer
+ * （net.minecraft.client.renderer.ItemRenderer），其 renderGuiItem(GuiGraphics, ItemStack, int, int)
+ * 即 GUI 绘制入口。ItemRenderDispatcher 是 1.21.2+ 才拆出的类，1.20.1 并不存在，
+ * 不能用它做 @Mixin 目标，否则编译报 “cannot find symbol: class ItemRenderDispatcher”。
  *
- * 另外 @Cancellable 不是 Mixin 的注解（那是 MixinExtras 的语法），
+ * 另外 @Cancellable 不是标准 Mixin 注解（那是 MixinExtras 的语法），
  * 标准 Mixin 只要在 @Inject 上写 cancellable = true 即可。
  */
-@Mixin(ItemRenderDispatcher.class)
+@Mixin(ItemRenderer.class)
 public abstract class ItemRendererMixin {
 
     @Inject(method = "renderGuiItem(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/world/item/ItemStack;II)V",
