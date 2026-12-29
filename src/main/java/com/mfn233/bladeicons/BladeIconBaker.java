@@ -7,7 +7,7 @@ import com.mojang.blaze3d.vertex.VertexSorting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderBuffers;
-import net.minecraft.client.renderer.texture.TextureTarget;
+
 import net.minecraft.world.item.ItemStack;
 import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
@@ -124,8 +124,8 @@ public final class BladeIconBaker {
         Minecraft mc = Minecraft.getInstance();
         int size = BladeIconConfig.size.get();
 
-        // RenderTarget 是抽象类，1.20.1 实例化离屏缓冲要用 TextureTarget
-        RenderTarget rt = new TextureTarget(size, size, true, Minecraft.ON_OSX);
+        // 1.20.1: com.mojang.blaze3d.pipeline.RenderTarget (见顶部 import)
+        RenderTarget rt = new RenderTarget(size, size, true, Minecraft.ON_OSX);
         rt.bindWrite(true);
 
         // 清屏为全透明
