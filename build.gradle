@@ -3,11 +3,16 @@ buildscript {
         maven { url = 'https://maven.minecraftforge.net' }
         mavenCentral()
     }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:6.0.+'
+    }
 }
+
 plugins {
     id 'eclipse'
     id 'maven-publish'
 }
+
 apply plugin: 'net.minecraftforge.gradle'
 
 version = "${mod_version}"
@@ -20,6 +25,7 @@ println("Java: ${System.getProperty('java.version')} JVM: ${System.getProperty('
 
 minecraft {
     mappings channel: 'official', version: '1.20.1'
+
     runs {
         client {
             workingDirectory project.file('run')
@@ -38,7 +44,7 @@ minecraft {
 }
 
 dependencies {
-    minecraft "net.minecraftforge:forge:1.20.1-47.4.0"
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 }
 
 jar {
@@ -50,4 +56,5 @@ jar {
         ])
     }
 }
+
 jar.finalizedBy('reobfJar')
