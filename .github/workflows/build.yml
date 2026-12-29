@@ -20,19 +20,13 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: 生成 gradlew（锁定 Gradle 8.7）
+      - name: 安装 Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
 
-      - name: 预热(下载MC依赖与官方映射)
-        run: gradle downloadMcpConfig --stacktrace --info || true
-
-      - name: 解析依赖
-        run: gradle dependencies --configuration compileClasspath --stacktrace || true
-
       - name: 编译
-        run: gradle build --stacktrace --info --refresh-dependencies
+        run: gradle build --stacktrace --info
 
       - name: 上传 jar
         uses: actions/upload-artifact@v4
