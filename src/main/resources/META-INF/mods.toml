@@ -1,0 +1,43 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "MIT"
+issueTrackerURL = "https://github.com/maple-days/BladeIcons/issues"
+
+[[mods]]
+modId = "bladeicons"
+version = "${file.jarVersion}"
+displayName = "BladeIcons"
+# 纯客户端、渲染优化；不需要服务端安装
+displayTest = "NONE"
+credits = "Original 1.12.2 mod by MFn233; 1.20.1 port."
+authors = "MFn233"
+description = '''
+Bakes every SlashBlade blade into a cached 128x128 icon and draws it in item GUIs
+(creative & JEI), so large blade lists stop stuttering. Client-only.
+'''
+
+# 软依赖拔刀剑：不强制，但装了才会生效（渲染时按物品判定，不硬依赖其类）
+[[dependencies.bladeicons]]
+    modId = "forge"
+    mandatory = true
+    versionRange = "[47,)"
+    ordering = "NONE"
+    side = "BOTH"
+
+[[dependencies.bladeicons]]
+    modId = "minecraft"
+    mandatory = true
+    versionRange = "[1.20.1,1.20.2)"
+    ordering = "NONE"
+    side = "BOTH"
+
+[[dependencies.bladeicons]]
+    modId = "slashblade"
+    mandatory = false
+    versionRange = "[1.9,)"
+    ordering = "AFTER"
+    side = "CLIENT"
+
+# 声明 Mixin 配置（Forge 1.20.1 原生加载）
+[[mixins]]
+config = "bladeicons.mixins.json"
