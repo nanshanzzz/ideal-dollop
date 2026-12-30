@@ -1,7 +1,7 @@
 modLoader = "javafml"
 loaderVersion = "[47,)"
 license = "MIT"
-issueTrackerURL = "https://github.com/maple-days/BladeIcons/issues"
+issueTrackerURL = "https://github.com/nanshanzzz/ideal-dollop/issues"
 
 [[mods]]
 modId = "bladeicons"
@@ -9,11 +9,11 @@ version = "${file.jarVersion}"
 displayName = "BladeIcons"
 # 纯客户端、渲染优化；不需要服务端安装
 displayTest = "NONE"
-credits = "Original 1.12.2 mod by MFn233; 1.20.1 port."
-authors = "MFn233"
+credits = "拔刀剑刀刃图标缓存优化，解决 JEI / 创造栏大量刀导致的卡顿。客户端专用。"
+authors = "Nanshan_zzz"
 description = '''
-Bakes every SlashBlade blade into a cached 128x128 icon and draws it in item GUIs
-(creative & JEI), so large blade lists stop stuttering. Client-only.
+把每把拔刀剑的刀刃预渲染并缓存为 128x128 图标，在物品界面（创造模式 & JEI）中直接绘制缓存贴图，
+从而消除大量刀导致的列表滚动卡顿。客户端专用。
 '''
 
 # 软依赖拔刀剑：不强制，但装了才会生效（渲染时按物品判定，不硬依赖其类）
@@ -34,10 +34,9 @@ Bakes every SlashBlade blade into a cached 128x128 icon and draws it in item GUI
 [[dependencies.bladeicons]]
     modId = "slashblade"
     mandatory = false
-    versionRange = "[1.9,)"
+    versionRange = "[0,)"
     ordering = "AFTER"
     side = "CLIENT"
 
-# 声明 Mixin 配置（Forge 1.20.1 原生加载）
-[[mixins]]
-config = "bladeicons.mixins.json"
+# 注意：Forge 1.20.1 不认 mods.toml 里的 [[mixins]] 段。
+# Mixin 配置改由 jar 清单 META-INF/MANIFEST.MF 的 MixinConfigs 声明（见 build.gradle）。
