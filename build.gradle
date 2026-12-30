@@ -1,21 +1,23 @@
 buildscript {
     repositories {
         maven { url = 'https://maven.minecraftforge.net' }
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
         mavenCentral()
     }
     dependencies {
         classpath 'net.minecraftforge.gradle:ForgeGradle:6.0.+'
+        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
     }
 }
 
 plugins {
     id 'eclipse'
     id 'maven-publish'
-    // 接入 MixinGradle：负责生成 refmap（生产环境混淆后注入目标靠它映射）
-    id 'org.spongepowered.mixin' version '0.7.+'
 }
 
 apply plugin: 'net.minecraftforge.gradle'
+// 接入 MixinGradle：负责生成 refmap（生产环境混淆后注入目标靠它映射）
+apply plugin: 'org.spongepowered.mixin'
 
 version = "${mod_version}"
 group = mod_group
